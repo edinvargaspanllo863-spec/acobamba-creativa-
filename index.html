@@ -10,18 +10,207 @@
   
   <style>
     :root {
-      --crema: #F5EFE6;
-      --crema-claro: #FAF7F2;
-      --verde: #2C4A3E;
-      --verde-oscuro: #1D332A;
-      --verde-suave: #E3ECE8;
-      --terracota: #C86D51;
-      --terracota-hover: #B35A3E;
-      --texto: #2B2B2B;
-      --texto-suave: #5A5A5A;
+      --crema: #DFF4FF;
+      --crema-claro: #F6FCFF;
+      --verde: #145F7A;
+      --verde-oscuro: #0D485E;
+      --verde-suave: #BFEAFF;
+      --terracota: #9B3658;
+      --terracota-hover: #782747;
+      --terracota-suave: #FFE0EA;
+      --texto: #26363E;
+      --texto-suave: #4C5A62;
       --blanco: #FFFFFF;
+      --header-fondo: rgba(223, 244, 255, 0.96);
       --sombra: 0 10px 30px rgba(44, 74, 62, 0.08);
       --sombra-hover: 0 20px 45px rgba(44, 74, 62, 0.2);
+    }
+    body[data-mood="tranquilo"] {
+      --crema: #DFF4FF;
+      --crema-claro: #F6FCFF;
+      --verde: #145F7A;
+      --verde-oscuro: #0D485E;
+      --verde-suave: #BFEAFF;
+      --terracota: #9B3658;
+      --terracota-hover: #782747;
+      --terracota-suave: #FFE0EA;
+      --texto: #26363E;
+      --texto-suave: #4C5A62;
+      --header-fondo: rgba(223, 244, 255, 0.96);
+    }
+    body[data-mood="triste"] {
+      --crema: #EAE8FF;
+      --crema-claro: #FAF9FF;
+      --verde: #44418A;
+      --verde-oscuro: #302E69;
+      --verde-suave: #CBC8FF;
+      --terracota: #784080;
+      --terracota-hover: #5E3268;
+      --terracota-suave: #F1DFFF;
+      --texto: #302F43;
+      --texto-suave: #55536C;
+      --header-fondo: rgba(234, 232, 255, 0.96);
+    }
+    body[data-mood="feliz"] {
+      --crema: #FFF0B8;
+      --crema-claro: #FFFCF1;
+      --verde: #765000;
+      --verde-oscuro: #513800;
+      --verde-suave: #FFE080;
+      --terracota: #A64020;
+      --terracota-hover: #7E3017;
+      --terracota-suave: #FFE0CF;
+      --texto: #3D322B;
+      --texto-suave: #594B40;
+      --header-fondo: rgba(255, 240, 184, 0.96);
+    }
+    body[data-mood="ansioso"] {
+      --crema: #DFF9EE;
+      --crema-claro: #F5FFFA;
+      --verde: #166754;
+      --verde-oscuro: #104D3F;
+      --verde-suave: #BCEEDB;
+      --terracota: #875126;
+      --terracota-hover: #673C1C;
+      --terracota-suave: #FFE7CF;
+      --texto: #293A34;
+      --texto-suave: #4E6159;
+      --header-fondo: rgba(223, 249, 238, 0.96);
+    }
+    body[data-mood="enamorado"] {
+      --crema: #FFE5EE;
+      --crema-claro: #FFFAFC;
+      --verde: #8B2857;
+      --verde-oscuro: #642040;
+      --verde-suave: #FFC6D8;
+      --terracota: #A02F45;
+      --terracota-hover: #792238;
+      --terracota-suave: #FFD6DC;
+      --texto: #3B3036;
+      --texto-suave: #5D4550;
+      --header-fondo: rgba(255, 229, 238, 0.96);
+    }
+    body[data-mood="energia"] {
+      --crema: #FFF2A8;
+      --crema-claro: #FFFEF2;
+      --verde: #715200;
+      --verde-oscuro: #503B00;
+      --verde-suave: #FFE16E;
+      --terracota: #A23D17;
+      --terracota-hover: #7A2E11;
+      --terracota-suave: #FFE0C2;
+      --texto: #3A352B;
+      --texto-suave: #5A503C;
+      --header-fondo: rgba(255, 242, 168, 0.96);
+    }
+    body[data-mood="aventurero"] {
+      --crema: #E7F7CE;
+      --crema-claro: #FAFFF3;
+      --verde: #345F18;
+      --verde-oscuro: #274712;
+      --verde-suave: #CFEF9D;
+      --terracota: #81421C;
+      --terracota-hover: #623216;
+      --terracota-suave: #FFE1BE;
+      --texto: #313A32;
+      --texto-suave: #4C5A42;
+      --header-fondo: rgba(231, 247, 206, 0.96);
+    }
+    .mood-transition,
+    .mood-transition * {
+      transition-property: background-color, color, border-color, box-shadow;
+      transition-duration: 1.6s;
+      transition-timing-function: ease-in-out;
+    }
+    .mood-effect {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    body[data-mood="triste"].rain-active .mood-effect {
+      background-image: repeating-linear-gradient(105deg, transparent 0 35px, rgba(126, 177, 205, 0.18) 36px 37px, transparent 38px 72px);
+      background-size: 82px 120px;
+      animation: moodRain 0.9s linear infinite;
+    }
+    .mood-effect::before,
+    .mood-effect::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    body[data-mood="tranquilo"] .mood-effect::before {
+      background: radial-gradient(ellipse at 50% 50%, rgba(139, 184, 197, 0.12), transparent 65%);
+      animation: moodBreathe 12s ease-in-out infinite;
+    }
+    body[data-mood="feliz"] .mood-effect::before {
+      background-image:
+        radial-gradient(circle, rgba(238, 186, 98, 0.7) 0 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(231, 153, 135, 0.55) 0 1.5px, transparent 2px);
+      background-size: 112px 112px, 157px 157px;
+      opacity: 0.48;
+      animation: moodSparkle 4s ease-in-out infinite;
+    }
+    body[data-mood="ansioso"] .mood-effect::before {
+      background: radial-gradient(ellipse at 50% 50%, rgba(136, 166, 157, 0.12), transparent 62%);
+      animation: moodBreathe 7s ease-in-out infinite;
+    }
+    body[data-mood="enamorado"] .mood-effect::before,
+    body[data-mood="enamorado"] .mood-effect::after {
+      inset: auto auto -4rem 8%;
+      color: rgba(189, 111, 139, 0.36);
+      content: "♡     ♡       ♡    ♡";
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      white-space: pre;
+      animation: moodHearts 14s linear infinite;
+    }
+    body[data-mood="enamorado"] .mood-effect::after {
+      left: 62%;
+      color: rgba(189, 111, 139, 0.25);
+      animation-delay: -7s;
+    }
+    body[data-mood="aventurero"] .mood-effect::before,
+    body[data-mood="aventurero"] .mood-effect::after {
+      inset: 22% auto auto -12%;
+      color: rgba(74, 117, 81, 0.28);
+      content: "❧     ❧      ❧";
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      white-space: pre;
+      animation: moodLeaves 18s linear infinite;
+    }
+    body[data-mood="aventurero"] .mood-effect::after {
+      top: 68%;
+      color: rgba(137, 115, 77, 0.24);
+      animation-delay: -9s;
+    }
+    body[data-mood="energia"] .mood-effect::before {
+      background: radial-gradient(ellipse at 80% 8%, rgba(255, 197, 104, 0.2), transparent 45%);
+      animation: moodSparkle 5s ease-in-out infinite;
+    }
+    @keyframes moodRain {
+      from { background-position: 0 0; }
+      to { background-position: 0 120px; }
+    }
+    @keyframes moodSparkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.55; }
+    }
+    @keyframes moodBreathe {
+      0%, 100% { opacity: 0.12; transform: scale(0.96); }
+      50% { opacity: 0.42; transform: scale(1.04); }
+    }
+    @keyframes moodHearts {
+      0% { opacity: 0; transform: translateY(0) rotate(-8deg); }
+      15%, 80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-110vh) rotate(8deg); }
+    }
+    @keyframes moodLeaves {
+      from { opacity: 0; transform: translateX(0) rotate(0deg); }
+      15%, 80% { opacity: 1; }
+      to { opacity: 0; transform: translateX(120vw) rotate(300deg); }
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
@@ -35,7 +224,7 @@
 
     /* NAVBAR */
     header {
-      background-color: rgba(245, 239, 230, 0.92);
+      background-color: var(--header-fondo);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
@@ -59,8 +248,8 @@
     }
     .logo-icon {
       width: 40px; height: 40px;
-      background: var(--verde);
-      color: var(--crema);
+      background: var(--verde-suave);
+      color: var(--verde);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       font-family: 'Playfair Display', serif;
@@ -76,18 +265,37 @@
       transition: color 0.3s;
     }
     nav a:hover { color: var(--terracota); }
+    .mood-control {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--verde);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mood-control select {
+      width: auto;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--verde);
+      border-radius: 999px;
+      background: var(--crema-claro);
+      color: var(--texto);
+      font: inherit;
+      cursor: pointer;
+    }
     .mode-toggle {
       padding: 0.65rem 1rem;
       border: 1px solid var(--verde);
       border-radius: 999px;
-      background: var(--verde);
-      color: var(--blanco);
+      background: var(--verde-suave);
+      color: var(--verde);
       font: inherit;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .mode-toggle:hover { background: var(--verde-oscuro); }
+    .mode-toggle:hover { background: var(--crema); }
     .admin-panel {
       padding: 2rem 5%;
       background: var(--verde-suave);
@@ -146,14 +354,16 @@
       transform: translateY(-4px);
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
     }
-    .btn-terracota { background: var(--terracota); color: var(--blanco); }
-    .btn-terracota:hover { background: var(--terracota-hover); }
-    .btn-verde { background: var(--verde); color: var(--blanco); }
-    .btn-verde:hover { background: var(--verde-oscuro); }
+    .btn-terracota { background: var(--terracota-suave); color: var(--texto); }
+    .btn-terracota:hover { background: var(--crema); }
+    .btn-verde { background: var(--verde-suave); color: var(--verde); }
+    .btn-verde:hover { background: var(--crema); }
 
     /* HERO VISUAL CON TU IMAGEN */
     .hero {
       position: relative;
+      isolation: isolate;
+      overflow: hidden;
       min-height: 85vh;
       background: linear-gradient(rgba(20, 35, 28, 0.45), rgba(20, 35, 28, 0.65)), url('img/portada.jpg') center/cover no-repeat;
       display: flex;
@@ -162,14 +372,73 @@
       color: var(--blanco);
       animation: heroZoom 20s infinite alternate;
     }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(120deg, rgba(200, 109, 81, 0.3), transparent 42%, rgba(248, 223, 194, 0.22), rgba(44, 74, 62, 0.25));
+      background-size: 240% 240%;
+      animation: heroColorFlow 14s ease-in-out infinite;
+      pointer-events: none;
+    }
     @keyframes heroZoom {
       0% { background-size: 100% auto; }
       100% { background-size: 110% auto; }
     }
-    .hero-content { max-width: 750px; }
+    @keyframes heroColorFlow {
+      0%, 100% { background-position: 0% 50%; opacity: 0.55; }
+      50% { background-position: 100% 50%; opacity: 0.9; }
+    }
+    @keyframes heroContentEnter {
+      from { opacity: 0; translate: 0 18px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes badgeFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -5px; }
+    }
+    @keyframes photoColorFlow {
+      0%, 100% { filter: saturate(1.05) hue-rotate(0deg); }
+      50% { filter: saturate(1.22) hue-rotate(8deg); }
+    }
+    @keyframes photoDrift {
+      0%, 100% { translate: 0 0; }
+      50% { translate: -0.5% -0.7%; }
+    }
+    @keyframes cardReveal {
+      from { opacity: 0; translate: 0 16px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes cultureBackgroundFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes cultureHeaderReveal {
+      from { opacity: 0; translate: 0 14px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes cultureCardFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -6px; }
+    }
+    @keyframes cultureImagePulse {
+      0%, 100% { scale: 1.02; }
+      50% { scale: 1.07; }
+    }
+    @keyframes badgeColorFlow {
+      0%, 100% { background-color: var(--verde-suave); }
+      50% { background-color: var(--terracota-suave); }
+    }
+    @keyframes statColorFlow {
+      0%, 100% { background-color: var(--verde-suave); }
+      50% { background-color: #F3E2D7; }
+    }
+    .hero-content { max-width: 750px; animation: heroContentEnter 0.9s ease-out both; }
     .badge-hero {
       display: inline-block;
-      background: rgba(200, 109, 81, 0.95);
+      background: var(--terracota-suave);
+      color: var(--texto);
       padding: 6px 16px;
       border-radius: 30px;
       font-size: 0.82rem;
@@ -177,6 +446,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 1.2rem;
+      animation: badgeFloat 4s ease-in-out infinite, badgeColorFlow 9s ease-in-out infinite;
     }
     .hero h1 {
       font-size: clamp(2.3rem, 5vw, 3.8rem);
@@ -249,7 +519,10 @@
       border-radius: 18px;
       color: var(--verde);
       font-weight: 700;
+      animation: statColorFlow 8s ease-in-out infinite;
     }
+    .feature-stat:nth-child(2) { animation-delay: 1.3s; }
+    .feature-stat:nth-child(3) { animation-delay: 2.6s; }
     .feature-stat small {
       display: block;
       color: var(--texto-suave);
@@ -268,7 +541,71 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      scale: 1.04;
+      animation: photoColorFlow 12s ease-in-out infinite, photoDrift 10s ease-in-out infinite;
+      transition: transform 0.7s ease;
     }
+    .visit-invitation {
+      padding: clamp(2rem, 5vw, 4rem) 5%;
+      background: linear-gradient(120deg, var(--crema), var(--verde-suave), var(--terracota-suave));
+    }
+    .visit-invitation-inner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--crema-claro);
+      box-shadow: var(--sombra-hover);
+    }
+    .visit-invitation-image {
+      position: relative;
+      min-width: 0;
+      min-height: 360px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--verde-suave);
+    }
+    .visit-invitation-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: contain;
+      animation: invitationPhotoZoom 2.4s ease-out forwards;
+    }
+    @keyframes invitationPhotoZoom {
+      from { scale: 1; }
+      to { scale: 1.045; }
+    }
+    .visit-invitation-image figcaption {
+      position: absolute;
+      right: 0.8rem;
+      bottom: 0.8rem;
+      left: 0.8rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--texto);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .visit-invitation-copy {
+      padding: clamp(1.5rem, 4vw, 3.2rem);
+    }
+    .visit-invitation-copy h2 { margin-bottom: 0.8rem; }
+    .visit-invitation-copy p {
+      margin-bottom: 1.3rem;
+      color: var(--texto-suave);
+    }
+    .visit-invitation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .feature-media:hover img { transform: scale(1.08); }
     .feature-label {
       position: absolute;
       left: 1.2rem;
@@ -298,7 +635,11 @@
       transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
       display: flex;
       flex-direction: column;
+      animation: cardReveal 0.65s ease both;
     }
+    .grid-cards .card:nth-child(2) { animation-delay: 0.1s; }
+    .grid-cards .card:nth-child(3) { animation-delay: 0.2s; }
+    .grid-cards .card:nth-child(4) { animation-delay: 0.3s; }
     .card:hover {
       transform: translateY(-10px);
       box-shadow: var(--sombra-hover);
@@ -314,18 +655,24 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      scale: 1.04;
+      animation: photoColorFlow 12s ease-in-out infinite, photoDrift 10s ease-in-out infinite;
       transition: transform 0.6s ease;
     }
     .card:hover .card-img-wrap img { transform: scale(1.1); }
+    .card:nth-child(2) .card-img-wrap img { animation-delay: 1s, 0.8s; }
+    .card:nth-child(3) .card-img-wrap img { animation-delay: 2s, 1.6s; }
+    .card:nth-child(4) .card-img-wrap img { animation-delay: 3s, 2.4s; }
     .card-badge {
       position: absolute;
       top: 12px; right: 12px;
-      background: rgba(44, 74, 62, 0.9);
-      color: var(--crema);
+      background: var(--verde-suave);
+      color: var(--verde);
       padding: 5px 14px;
       border-radius: 20px;
       font-size: 0.78rem;
       font-weight: 600;
+      animation: badgeColorFlow 10s ease-in-out infinite;
     }
     .card-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; }
     .card-body h3 { color: var(--verde); font-size: 1.35rem; margin-bottom: 0.5rem; }
@@ -480,8 +827,8 @@
       height: 38px;
       border: 0;
       border-radius: 50%;
-      background: var(--verde);
-      color: var(--blanco);
+      background: var(--verde-suave);
+      color: var(--verde);
       font-size: 1.2rem;
       cursor: pointer;
     }
@@ -560,12 +907,12 @@
       margin-top: 3rem;
       padding: clamp(1.4rem, 4vw, 2.5rem);
       border-radius: 28px;
-      background: var(--verde);
-      color: var(--crema);
+      background: var(--verde-suave);
+      color: var(--texto);
     }
-    .budget-panel .eyebrow { color: #F2B69F; }
-    .budget-panel h2 { color: var(--blanco); }
-    .budget-intro { max-width: 680px; color: rgba(255, 255, 255, 0.82); margin-bottom: 1.5rem; }
+    .budget-panel .eyebrow { color: var(--terracota); }
+    .budget-panel h2 { color: var(--verde); }
+    .budget-intro { max-width: 680px; color: var(--texto-suave); margin-bottom: 1.5rem; }
     .budget-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -573,12 +920,18 @@
     }
     .budget-item {
       padding: 1.1rem;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(44, 74, 62, 0.14);
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.64);
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
     }
-    .budget-item span { display: block; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
-    .budget-item strong { display: block; margin-top: 0.25rem; color: var(--blanco); font-size: 1.35rem; }
+    .budget-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--terracota-suave);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .budget-item span { display: block; color: var(--texto-suave); font-size: 0.9rem; }
+    .budget-item strong { display: block; margin-top: 0.25rem; color: var(--verde); font-size: 1.35rem; }
     .budget-total {
       display: flex;
       justify-content: space-between;
@@ -602,8 +955,67 @@
       min-width: 230px;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .hero,
+      .hero::before,
+      .hero-content,
+      .badge-hero,
+      .visit-invitation-image img,
+      .feature-stat,
+      .feature-media img,
+      .card,
+      .card-badge,
+      .card-img-wrap img {
+        animation: none;
+      }
+      .hero { background-size: cover; }
+      .feature-media img,
+      .card-img-wrap img { scale: 1; transition: none; }
+      .feature-media:hover img,
+      .card:hover .card-img-wrap img,
+      .budget-item:hover,
+      .card:hover { transform: none; }
+      .mood-transition,
+      .mood-transition * { transition-duration: 0.01ms; }
+      .mood-effect { animation: none !important; background-position: 0 0; }
+      .mood-effect::before,
+      .mood-effect::after { animation: none !important; }
+      body[data-mood="triste"].rain-active .mood-effect { background-image: none; }
+      .visit-invitation-image img { scale: 1; }
+    }
+
     /* EXPERIENCIAS */
-    .exp-section { background-color: var(--crema); }
+    .exp-section {
+      background: linear-gradient(120deg, var(--crema), var(--verde-suave), var(--crema-claro), var(--crema));
+      background-size: 300% 300%;
+      animation: cultureBackgroundFlow 20s ease-in-out infinite;
+    }
+    .exp-section .section-header {
+      animation: cultureHeaderReveal 0.8s ease-out both;
+    }
+    .exp-section .card {
+      animation: cardReveal 0.65s ease both, cultureCardFloat 7s ease-in-out infinite;
+    }
+    .exp-section .grid-cards .card:nth-child(2) { animation-delay: 0.12s, 1.4s; }
+    .exp-section .grid-cards .card:nth-child(3) { animation-delay: 0.24s, 2.8s; }
+    .exp-section .grid-cards .card:nth-child(4) { animation-delay: 0.36s, 4.2s; }
+    .exp-section .card-img-wrap img {
+      animation: photoColorFlow 12s ease-in-out infinite, photoDrift 10s ease-in-out infinite, cultureImagePulse 8s ease-in-out infinite;
+    }
+    .exp-section .grid-cards .card:nth-child(2) .card-img-wrap img { animation-delay: 1s, 0.8s, 1.6s; }
+    .exp-section .grid-cards .card:nth-child(3) .card-img-wrap img { animation-delay: 2s, 1.6s, 3.2s; }
+    .exp-section .grid-cards .card:nth-child(4) .card-img-wrap img { animation-delay: 3s, 2.4s, 4.8s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .exp-section,
+      .exp-section .section-header,
+      .exp-section .card,
+      .exp-section .card-img-wrap img {
+        animation: none;
+      }
+      .exp-section { background-position: 0 50%; }
+      .exp-section .card-img-wrap img { scale: 1; transition: none; }
+    }
 
     @media (max-width: 768px) {
       .feature-showcase {
@@ -612,18 +1024,172 @@
       .feature-media {
         min-height: 300px;
       }
+      .visit-invitation-inner { grid-template-columns: 1fr; }
+      .visit-invitation-image,
+      .visit-invitation-image img { min-height: 0; }
+      .visit-invitation-image img { aspect-ratio: 16 / 9; }
+    }
+
+    /* GUÍA PARA VISITANTES */
+    .guide-section {
+      padding: 5rem 5%;
+      background: var(--crema-claro);
+    }
+    .guide-section-alt { background: var(--crema); }
+    .guide-card .card-body { gap: 0.55rem; }
+    .guide-card .card-meta { align-self: flex-start; margin: 0 0 0.3rem; }
+    .guide-card .card-body p { margin: 0; }
+    .guide-card .card-img-wrap {
+      flex: 0 0 190px;
+      height: 190px;
+    }
+    .guide-hotel-grid .card-img-wrap {
+      flex-basis: 180px;
+      height: 180px;
+    }
+    .photo-credit {
+      display: block;
+      min-height: 1.7rem;
+      padding: 0.35rem 1rem 0;
+      color: var(--texto-suave);
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+    .photo-credit a {
+      color: var(--verde);
+      text-decoration: underline;
+    }
+    .route-welcome {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      max-width: 1100px;
+      margin: -1.2rem auto 2rem;
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--crema-claro);
+      box-shadow: var(--sombra);
+    }
+    .route-welcome figure {
+      display: grid;
+      min-height: 320px;
+      margin: 0;
+      place-items: center;
+      background: var(--verde-suave);
+    }
+    .route-welcome img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 440px;
+      object-fit: contain;
+    }
+    .route-welcome-copy { padding: clamp(1.3rem, 3vw, 2.2rem); }
+    .route-welcome-copy h3 { margin-bottom: 0.55rem; color: var(--verde); }
+    .route-welcome-copy p { margin-bottom: 1rem; color: var(--texto-suave); }
+    @media (max-width: 768px) {
+      .route-welcome { grid-template-columns: 1fr; }
+      .route-welcome figure { min-height: 260px; }
+      .route-welcome img { max-height: 400px; }
+    }
+    .route-table-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow-x: auto;
+      border-radius: 18px;
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+    }
+    .route-table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .route-table th, .route-table td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid rgba(44, 74, 62, 0.12);
+      vertical-align: top;
+    }
+    .route-table thead th {
+      background: var(--verde-suave);
+      color: var(--verde);
+      font-size: 0.92rem;
+    }
+    .route-table tbody th { color: var(--verde); white-space: nowrap; }
+    .route-table tbody tr:last-child th, .route-table tbody tr:last-child td { border-bottom: 0; }
+    .guide-note {
+      max-width: 1100px;
+      margin: 1rem auto 0;
+      color: var(--texto-suave);
+      font-size: 0.9rem;
+    }
+    .guide-hotel-grid { max-width: 1100px; margin: 0 auto; }
+    .guide-hotel-grid .card-open { margin-top: auto; }
+    .food-places {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border-radius: 22px;
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+    }
+    .food-places h3 { margin-bottom: 0.5rem; color: var(--verde); }
+    .food-places > p { margin-bottom: 1.2rem; color: var(--texto-suave); }
+    .food-place-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin: 0 0 1.3rem;
+      padding: 0;
+      list-style: none;
+    }
+    .food-place-list li {
+      display: grid;
+      gap: 0.2rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(44, 74, 62, 0.15);
+      border-radius: 14px;
+    }
+    .food-place-list a { color: var(--verde); font-weight: 700; text-decoration: none; }
+    .food-place-list a:hover { color: var(--terracota); text-decoration: underline; }
+    .food-place-list span { color: var(--texto-suave); font-size: 0.88rem; }
+    .guide-section > .stay-actions {
+      max-width: 1100px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    @media (max-width: 768px) {
+      .guide-section { padding: 4rem 5%; }
+      .guide-section > .stay-actions .btn { flex: 1 1 230px; }
+      header { gap: 0.65rem; }
+      nav {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 0.9rem;
+        overflow-x: auto;
+        padding-bottom: 0.2rem;
+      }
+      nav a, nav .mode-toggle { flex-shrink: 0; white-space: nowrap; }
+      nav .mood-control { flex-shrink: 0; }
+      nav a { font-size: 0.82rem; }
+      .mode-toggle { padding: 0.5rem 0.7rem; font-size: 0.75rem; }
     }
 
     /* FOOTER */
     footer {
-      background: var(--verde-oscuro);
-      color: var(--crema);
+      background: var(--verde-suave);
+      color: var(--texto);
       text-align: center;
       padding: 3rem 5%;
     }
   </style>
 </head>
-<body>
+<body data-mood="tranquilo">
+  <div class="mood-effect" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
   <header>
@@ -635,6 +1201,20 @@
       <a href="#inicio">Inicio</a>
       <a href="#destinos">Lugares Turísticos</a>
       <a href="#experiencias">Cultura y Arte</a>
+      <a href="#gastronomia">Comidas típicas</a>
+      <a href="#como-llegar">Cómo llegar</a>
+      <a href="#hospedajes">Hospedajes</a>
+      <label class="mood-control">Emoción
+        <select id="mood-select" aria-label="Emoción de color actual; cambia automáticamente cada minuto" title="La emoción y sus colores cambian automáticamente cada minuto">
+          <option value="tranquilo">Tranquilo</option>
+          <option value="triste">Triste</option>
+          <option value="feliz">Feliz</option>
+          <option value="ansioso">Ansioso</option>
+          <option value="enamorado">Enamorado</option>
+          <option value="aventurero">Aventurero</option>
+          <option value="energia">Con energía</option>
+        </select>
+      </label>
       <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false">Entrar como administrador</button>
     </nav>
   </header>
@@ -733,6 +1313,24 @@
       </div>
     </div>
 
+  </section>
+
+  <section class="visit-invitation" aria-labelledby="visit-invitation-title">
+    <div class="visit-invitation-inner">
+      <figure class="visit-invitation-image">
+        <img src="img/navidad-acobamba.jpg" alt="Concurso de caporales durante la Navidad de Acobamba en 2022" loading="lazy" decoding="async">
+        <figcaption>Navidad de Acobamba · Concurso de Caporales, 2022</figcaption>
+      </figure>
+      <div class="visit-invitation-copy">
+        <span class="eyebrow">Una invitación para ti</span>
+        <h2 id="visit-invitation-title">¡Ven a vivir la Navidad de Acobamba!</h2>
+        <p>Te esperamos para compartir nuestras tradiciones, danzas y la alegría de las fiestas. Descubre Acobamba y disfruta de una experiencia inolvidable.</p>
+        <div class="visit-invitation-actions">
+          <a class="btn btn-verde" href="#experiencias">Conoce nuestras tradiciones</a>
+          <a class="btn btn-terracota" href="#como-llegar">Planifica tu visita</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- DESTACA LAS IMÁGENES DISPONIBLES -->
@@ -883,6 +1481,243 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="gastronomia" class="guide-section">
+    <div class="section-header">
+      <span class="eyebrow">Sabores de nuestra tierra</span>
+      <h2>Comidas típicas de Acobamba y Huancavelica</h2>
+      <p>Prueba platos tradicionales de la región Huancavelica. Su disponibilidad en Acobamba depende del restaurante, la temporada y el menú del día.</p>
+    </div>
+    <div class="grid-cards">
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Pachamanca_Peru.JPG" alt="Pachamanca peruana servida en una mesa" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Pachamanca_Peru.JPG" target="_blank" rel="noopener noreferrer">Foto: Javi270270 · CC BY-SA 3.0</a></small>
+        <div class="card-body">
+          <span class="card-meta">Plato tradicional</span>
+          <h3>Pachamanca</h3>
+          <p>Carnes, papas y otros productos cocidos bajo tierra con piedras calientes. Suele prepararse para reuniones y fechas especiales.</p>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Cuy_colorado.JPG" alt="Cuy colorado peruano acompañado de papas" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Cuy_colorado.JPG" target="_blank" rel="noopener noreferrer">Foto: Dtarazona · Dominio público</a></small>
+        <div class="card-body">
+          <span class="card-meta">Plato tradicional</span>
+          <h3>Picante de cuy</h3>
+          <p>Cuy sazonado con ají, normalmente servido con papas. Pregunta si lo preparan al momento o por encargo.</p>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Mondongo_o_patasca.jpg" alt="Mondongo o patasca peruana de Ocaña, imagen referencial" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Mondongo_o_patasca.jpg" target="_blank" rel="noopener noreferrer">Foto: Nikofabio · Dominio público · Imagen referencial</a></small>
+        <div class="card-body">
+          <span class="card-meta">Sopa regional</span>
+          <h3>Mondongo huancavelicano</h3>
+          <p>Sopa de cocción lenta con mote y carne. En algunos lugares se sirve temprano; consulta por el menú del día.</p>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1664741662725-bd131742b7b7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Guiso de carne, imagen referencial para el puchero" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial de guiso · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Plato regional</span>
+          <h3>Puchero</h3>
+          <p>Preparación casera de carnes, verduras y tubérculos; los ingredientes pueden variar según la receta de cada familia.</p>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1665593998976-d957f2827fe7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Sopa servida en un tazón, imagen referencial para el patachi" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial de sopa · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Sopa de trigo</span>
+          <h3>Patachi</h3>
+          <p>Sopa espesa de trigo y carne, cocida lentamente. Pregunta en los restaurantes qué días la ofrecen.</p>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Mazamorra_de_Calabaza.jpg" alt="Mazamorra de calabaza" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Mazamorra_de_Calabaza.jpg" target="_blank" rel="noopener noreferrer">Foto: KimStuart · CC BY-SA 4.0</a></small>
+        <div class="card-body">
+          <span class="card-meta">Dulce tradicional</span>
+          <h3>Mazamorra de calabaza</h3>
+          <p>Postre casero preparado con calabaza. La receta y su disponibilidad pueden variar según la temporada.</p>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Peru_Picarones.jpg" alt="Picarones peruanos servidos con miel" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Peru_Picarones.jpg" target="_blank" rel="noopener noreferrer">Foto: Håkan Svensson (Xauxa) · CC BY-SA 3.0</a></small>
+        <div class="card-body">
+          <span class="card-meta">Dulce tradicional</span>
+          <h3>Picarones</h3>
+          <p>Aros fritos de masa preparada con zapallo y camote, servidos tradicionalmente con miel de chancaca.</p>
+        </div>
+      </article>
+    </div>
+    <div class="food-places">
+      <h3>Dónde consultar por comida típica</h3>
+      <p>Estos restaurantes aparecen en mapas de Acobamba. La carta puede cambiar; pregunta directamente si preparan los platos típicos antes de ir.</p>
+      <ul class="food-place-list">
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Recreo+El+Bosque+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Recreo El Bosque</a><span>Referencia: código plus 5C7H+HJJ.</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Occopampinito+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Occopampinito</a><span>Referencia: Manuel Candamo.</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kiriko+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Kiriko</a><span>Referencia: Cahuide, Mz. X - Lt. 26.</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+El+Emperador+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Restaurante El Emperador</a><span>Referencia: código plus 5C5J+33P.</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hospedaje+Cevicheria+Cuba+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Hospedaje y Cevichería Cuba</a><span>Consulta en el mapa su ubicación y horarios vigentes.</span></li>
+      </ul>
+      <a class="btn btn-verde" href="https://www.google.com/maps/search/?api=1&amp;query=restaurantes+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver restaurantes en el mapa</a>
+    </div>
+  </section>
+
+  <section id="como-llegar" class="guide-section guide-section-alt">
+    <div class="section-header">
+      <span class="eyebrow">Planifica tu viaje</span>
+      <h2>¿Cómo llegar a Acobamba?</h2>
+      <p>Los tiempos son referenciales para viajes por carretera y pueden variar por clima, estado de las vías, paradas y conexiones. Confirma la ruta y los horarios con la empresa de transporte antes de salir.</p>
+    </div>
+    <div class="route-welcome">
+      <figure>
+        <img src="img/chuto-navidad-acobamba.png" alt="Chuto con traje tradicional de la Navidad de Acobamba" loading="lazy" decoding="async">
+      </figure>
+      <div class="route-welcome-copy">
+        <span class="eyebrow">¡Acobamba te espera!</span>
+        <h3>Un chuto te da la bienvenida</h3>
+        <p>Ven a conocer nuestras tradiciones, disfrutar de la Navidad acobambina y recorrer los paisajes de nuestra tierra.</p>
+        <a class="btn btn-terracota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver ruta a Acobamba</a>
+      </div>
+    </div>
+    <div class="route-table-wrap">
+      <table class="route-table">
+        <thead>
+          <tr>
+            <th scope="col">Lugar de salida</th>
+            <th scope="col">Tiempo aproximado</th>
+            <th scope="col">Orientación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Huancayo</th>
+            <td>5–7 horas</td>
+            <td>Consulta los servicios hacia Pampas (Tayacaja) y la conexión final a Acobamba.</td>
+          </tr>
+          <tr>
+            <th scope="row">Huancavelica</th>
+            <td>2–4 horas</td>
+            <td>Busca transporte interprovincial o colectivo con destino a Acobamba; verifica el punto de salida.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ayacucho</th>
+            <td>5–8 horas</td>
+            <td>Pregunta por servicios directos disponibles o conexiones; puede ser necesario hacer transbordo.</td>
+          </tr>
+          <tr>
+            <th scope="row">Selva central (Satipo / Pichanaki)</th>
+            <td>9–13 horas</td>
+            <td>Considera viajar vía Huancayo y continuar hacia Pampas y Acobamba. Revisa las conexiones del día.</td>
+          </tr>
+          <tr>
+            <th scope="row">Lima</th>
+            <td>11–15 horas</td>
+            <td>Viaja primero a Huancayo o Huancavelica y continúa a Acobamba; el total depende de las esperas.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pampas (Tayacaja)</th>
+            <td>2–4 horas</td>
+            <td>Consulta en el terminal por transporte local hacia Acobamba y confirma dónde te dejará.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="guide-note">Las rutas y frecuencias pueden cambiar. En temporada de lluvias o ante interrupciones viales, considera tiempo adicional.</p>
+  </section>
+
+  <section id="hospedajes" class="guide-section">
+    <div class="section-header">
+      <span class="eyebrow">Descansa en Acobamba</span>
+      <h2>Hoteles y hospedajes</h2>
+      <p>Estos alojamientos aparecen en búsquedas de mapas para el centro de Acobamba. Revisa su ubicación y comunícate con cada establecimiento para confirmar dirección, disponibilidad, precio y servicios.</p>
+    </div>
+    <div class="grid-cards guide-hotel-grid">
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Hotel de referencia con áreas de descanso" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial; no representa este establecimiento · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Hotel</span>
+          <h3>Hotel La Noche</h3>
+          <p>Referencia de dirección: calle Cahuide, zona céntrica.</p>
+          <a class="card-open" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+La+Noche+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver ubicación y cómo llegar ↗</a>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Fachada de hotel, imagen referencial" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial; no representa este establecimiento · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Hotel</span>
+          <h3>Hotel Samarina</h3>
+          <p>Ubicado en el centro de Acobamba; confirma la dirección exacta antes de ir.</p>
+          <a class="card-open" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Samarina+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver ubicación y cómo llegar ↗</a>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Habitación de hospedaje, imagen referencial" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial; no representa este establecimiento · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Hospedaje</span>
+          <h3>Hospedaje Altez</h3>
+          <p>Referencia de dirección: jirón San Martín.</p>
+          <a class="card-open" href="https://www.google.com/maps/search/?api=1&amp;query=Hospedaje+Altez+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver ubicación y cómo llegar ↗</a>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Alojamiento con áreas comunes, imagen referencial" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial; no representa este establecimiento · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Hostal</span>
+          <h3>Hostal Ríos</h3>
+          <p>Referencia de dirección: Parque Mamapatianan, Leoncio Prado s/n.</p>
+          <a class="card-open" href="https://www.google.com/maps/search/?api=1&amp;query=Hostal+Rios+Parque+Mamapatianan+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver ubicación y cómo llegar ↗</a>
+        </div>
+      </article>
+      <article class="card guide-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Habitación de hotel, imagen referencial" loading="lazy" decoding="async">
+        </div>
+        <small class="photo-credit">Foto referencial; no representa este establecimiento · Unsplash</small>
+        <div class="card-body">
+          <span class="card-meta">Hostal</span>
+          <h3>Hostal El Dorado</h3>
+          <p>Referencia de dirección: Manuel Candamo 573.</p>
+          <a class="card-open" href="https://www.google.com/maps/search/?api=1&amp;query=Hostal+El+Dorado+Manuel+Candamo+573+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver ubicación y cómo llegar ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="stay-actions">
+      <a class="btn btn-verde" href="https://www.google.com/maps/search/?api=1&amp;query=hoteles+y+hospedajes+en+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Ver más hospedajes en el mapa</a>
+      <a class="btn btn-terracota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaza+de+Armas+Acobamba+Huancavelica" target="_blank" rel="noopener noreferrer">Cómo llegar a la Plaza de Armas</a>
+    </div>
+    <p class="guide-note">La información de directorios puede cambiar o estar incompleta. Confirma los datos directamente con el hospedaje antes de viajar.</p>
   </section>
 
   <dialog class="talent-modal" id="murals-modal" aria-labelledby="murals-modal-title">
@@ -1370,6 +2205,49 @@
       danceModal.addEventListener("click", function (event) {
         if (event.target === danceModal) danceModal.close();
       });
+
+      var moodNames = ["tranquilo", "triste", "feliz", "ansioso", "enamorado", "aventurero", "energia"];
+      var moodSelect = document.getElementById("mood-select");
+      var currentMoodIndex = moodNames.indexOf(document.body.dataset.mood);
+      var moodTimer;
+      var moodTransitionTimer;
+      var rainTimer;
+
+      function applyMood(mood) {
+        var index = moodNames.indexOf(mood);
+        if (index < 0) return;
+
+        currentMoodIndex = index;
+        moodSelect.value = mood;
+        window.clearTimeout(rainTimer);
+        document.body.classList.remove("rain-active");
+        document.body.classList.add("mood-transition");
+        document.body.dataset.mood = mood;
+        if (mood === "triste") {
+          document.body.classList.add("rain-active");
+          rainTimer = window.setTimeout(function () {
+            document.body.classList.remove("rain-active");
+          }, 8000);
+        }
+        window.clearTimeout(moodTransitionTimer);
+        moodTransitionTimer = window.setTimeout(function () {
+          document.body.classList.remove("mood-transition");
+        }, 1700);
+      }
+
+      function scheduleNextMood() {
+        window.clearTimeout(moodTimer);
+        moodTimer = window.setTimeout(function () {
+          applyMood(moodNames[(currentMoodIndex + 1) % moodNames.length]);
+          scheduleNextMood();
+        }, 60000);
+      }
+
+      moodSelect.addEventListener("change", function (event) {
+        applyMood(event.target.value);
+        scheduleNextMood();
+      });
+      scheduleNextMood();
 
       var initialMessage = loadState();
       renderPage();
